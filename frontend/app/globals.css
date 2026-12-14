@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BEAST MODE — Design Tokens
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --bg:           #080808;
+  --surface:      #121212;
+  --surface-2:    #181818;
+  --surface-3:    #1E1E1E;
+  --border:       #1F1F1F;
+  --border-2:     #2A2A2A;
+  --border-lime:  rgba(16, 185, 129, 0.35);
+
+  --text:         #EAEAEA;
+  --muted:        #A1A1A1;
+  --subtle:       #5A5A5A;
+
+  --lime:         #10B981;
+  --lime-bright:  #34D399;
+  --lime-dim:     #059669;
+  --lime-glow:    rgba(16, 185, 129, 0.18);
+  --lime-glow-lg: rgba(16, 185, 129, 0.08);
+
+  --amber:        #F59E0B;
+  --amber-glow:   rgba(245, 158, 11, 0.18);
+  --danger:       #EF4444;
+  --danger-glow:  rgba(239, 68, 68, 0.18);
+  --purple:       #8B5CF6;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base
+───────────────────────────────────────────────────────────────────────────── */
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* { box-sizing: border-box; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--border); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--subtle); }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Typography — Oswald headings
+───────────────────────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: 'Oswald', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.beast-heading {
+  font-family: 'Oswald', 'Inter', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.neon-text {
+  color: var(--lime);
+  text-shadow: 0 0 20px var(--lime-glow), 0 0 40px var(--lime-glow);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Cards & Containers — Glassmorphism + Beast Borders
+───────────────────────────────────────────────────────────────────────────── */
+@layer components {
+
+  .card {
+    @apply rounded-xl p-6;
+    background: linear-gradient(135deg, rgba(18,18,18,0.95), rgba(24,24,24,0.90));
+    border: 1px solid var(--border-2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.03) inset,
+      0 4px 24px rgba(0,0,0,0.6);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--border-lime);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 0 0 1px var(--lime-glow),
+      0 8px 32px rgba(0,0,0,0.7);
+  }
+
+  .glass-card {
+    @apply rounded-xl p-6;
+    background: rgba(18, 18, 18, 0.7);
+    border: 1px solid var(--border-lime);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+      0 0 0 1px var(--lime-glow) inset,
+      0 8px 32px rgba(0,0,0,0.8),
+      0 0 60px var(--lime-glow-lg);
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────────────── */
+  .badge-lime {
+    @apply rounded-full text-xs font-bold tracking-widest uppercase;
+    padding: 3px 10px;
+    background: var(--lime-glow);
+    color: var(--lime-bright);
+    border: 1px solid rgba(16,185,129,0.3);
+  }
+  .badge-amber {
+    @apply rounded-full text-xs font-bold tracking-widest uppercase;
+    padding: 3px 10px;
+    background: var(--amber-glow);
+    color: var(--amber);
+    border: 1px solid rgba(245,158,11,0.3);
+  }
+  .badge-danger {
+    @apply rounded-full text-xs font-bold tracking-widest uppercase;
+    padding: 3px 10px;
+    background: var(--danger-glow);
+    color: var(--danger);
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+  .badge-purple {
+    @apply rounded-full text-xs font-bold tracking-widest uppercase;
+    padding: 3px 10px;
+    background: rgba(139,92,246,0.15);
+    color: var(--purple);
+    border: 1px solid rgba(139,92,246,0.3);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply font-bold text-sm tracking-widest uppercase transition-all duration-200 disabled:opacity-40;
+    padding: 11px 20px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--lime), var(--lime-dim));
+    color: #030A06;
+    box-shadow: 0 0 20px var(--lime-glow), 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--lime-bright), var(--lime));
+    box-shadow: 0 0 30px rgba(16,185,129,0.35), 0 4px 16px rgba(0,0,0,0.5);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+  .btn-ghost {
+    @apply font-semibold text-sm tracking-wider uppercase transition-all duration-200;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid var(--border-2);
+    color: var(--muted);
+  }
+  .btn-ghost:hover {
+    border-color: var(--border-lime);
+    color: var(--lime);
+    background: var(--lime-glow);
+  }
+
+  .btn-amber {
+    @apply font-bold text-sm tracking-widest uppercase transition-all duration-200 disabled:opacity-40;
+    padding: 11px 20px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--amber), #D97706);
+    color: #080808;
+    box-shadow: 0 0 20px var(--amber-glow), 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .btn-amber:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(245,158,11,0.35), 0 4px 16px rgba(0,0,0,0.5);
+  }
+
+  .btn-danger {
+    @apply font-bold text-sm tracking-wider uppercase transition-all duration-200;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--danger-glow);
+    color: var(--danger);
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+  .btn-danger:hover {
+    background: rgba(239,68,68,0.25);
+    box-shadow: 0 0 20px var(--danger-glow);
+  }
+
+  /* ── Inputs ──────────────────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full text-sm transition-all duration-150 outline-none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border-2);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+  }
+  .input-field::placeholder { color: var(--subtle); }
+  .input-field:focus {
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px var(--lime-glow), 0 0 20px var(--lime-glow);
+  }
+
+  /* ── Beast Progress Bars ─────────────────────────────────────────────── */
+  .progress-track {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    overflow: visible;
+    position: relative;
+  }
+  .progress-fill-lime {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--lime-dim), var(--lime), var(--lime-bright));
+    box-shadow: 0 0 12px var(--lime-glow), 0 0 24px var(--lime-glow-lg);
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  .progress-fill-lime::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 10%; right: 10%; height: 3px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.3);
+  }
+  .progress-fill-amber {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #D97706, var(--amber));
+    box-shadow: 0 0 12px var(--amber-glow);
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .progress-fill-danger {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #B91C1C, var(--danger));
+    animation: pulse-danger 1.5s ease-in-out infinite;
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ── Nav link ────────────────────────────────────────────────────────── */
+  .nav-link {
+    @apply px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200;
+    color: var(--muted);
+  }
+  .nav-link:hover { color: var(--lime); background: var(--lime-glow); }
+
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────────────────────────────────────── */
+
+@keyframes beast-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes beast-slide-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes beast-scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-danger {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--danger-glow); }
+  50%       { opacity: 0.8; box-shadow: 0 0 28px rgba(239,68,68,0.5); }
+}
+@keyframes neon-pulse {
+  0%, 100% { text-shadow: 0 0 10px var(--lime-glow), 0 0 20px var(--lime-glow); }
+  50%       { text-shadow: 0 0 20px rgba(16,185,129,0.5), 0 0 40px rgba(16,185,129,0.3); }
+}
+@keyframes quote-fade {
+  0%   { opacity: 0; transform: translateY(20px) scale(0.98); }
+  15%  { opacity: 1; transform: translateY(0) scale(1); }
+  80%  { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-10px) scale(1.02); }
+}
+@keyframes progress-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(16,185,129,0.2); }
+  50%       { border-color: rgba(16,185,129,0.5); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-fade-in    { animation: beast-fade-in 0.35s ease-out both; }
+.animate-slide-left { animation: beast-slide-left 0.3s ease-out both; }
+.animate-scale-in   { animation: beast-scale-in 0.3s ease-out both; }
+.neon-pulse         { animation: neon-pulse 2.5s ease-in-out infinite; }
+.spin-slow          { animation: spin-slow 1.2s linear infinite; }
+
+/* Staggered children */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Glassmorphism overlay helper (for special sections)
+───────────────────────────────────────────────────────────────────────────── */
+.glass-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(16,185,129,0.05) 0%,
+    rgba(18,18,18,0.0) 50%,
+    rgba(245,158,11,0.03) 100%
+  );
+}
+
+/* Lime glow dividers */
+.lime-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-lime), transparent);
+  border: none;
+  margin: 0;
+}
